@@ -195,9 +195,11 @@ function renderButton(){
   let totalPages = Math.ceil(search_history.length/totalItems);
   const pages_buttons = document.querySelector("#pages_buttons");
 
-  
+  // next_btnနဲ့previous_btn fun
   previous_btn.disabled = (currentPage === 1);
   next_btn.disabled = (currentPage === totalPages);
+
+
 
   pages_buttons.innerHTML = "";
 
