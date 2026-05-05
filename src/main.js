@@ -99,6 +99,7 @@ function updateUI(){
     currentBtn.style.color = "#ffffff"
     currentBtn.style.backgroundColor = "#007bff"
   }
+  renderButton();
   
 }
 
@@ -106,41 +107,92 @@ function renderButton(){
   let totalPages = Math.ceil(search_history.length/ totalItems);
 const pages_buttons = document.querySelector("#pages_buttons");
 
-  let finalTotalPages = (totalPages=== 0)? 1: totalPages;
 
-  previous_btn.onclick = () =>{
-    if(currentPage > 1){
-      currentPage --;
-      updateUI();
-    }
-  }
-  next_btn.onclick = () =>{
-    if(currentPage < finalTotalPages){
-      currentPage ++;
-      updateUI();
+  pages_buttons.innerHTML = "";
+  let pages = [];
+  let range = 1;
+
+  for(let i=1;i<= totalPages;i++){
+    if(i ==1 || i == totalPages|| (i >= currentPage - range && i <= currentPage+range)){
+      pages.push(i);
     }
   }
 
-  pages_buttons.innerHTML = ``;
-  for (let i = 1; i <= totalPages; i++) {
-    let btn = document.createElement("button");
-    btn.innerText = i;
+  let finalPages = [];
+  let prev = 0;
 
-    btn.onclick = () =>{
-      currentPage = i;
-      updateUI();
+
+  for(let p of pages){
+    if(prev){
+      if(p-prev == 2){
+        finalPages.push(p-1);
+      }else if(p-prev > 2){
+        finalPages.push("...");
+      }
     }
-    btn.id = "page-btn-" + i;
+    finalPages.push(p);
+    prev = p;
+  }
 
-    if(currentPage == i){
-      btn.style.backgroundColor = "#007bff";
-      btn.style.color = "white";
+  finalPages.forEach(p=>{
+    if(p === "..."){
+      let dots = document.createElement("span");
+      dots.innerText = "...";
+      dots.style.padding = "0 10px";
+      pages_buttons.appendChild(dots);
+    }else{
+      let btn = document.createElement("button");
+      btn.innerText = p;
+      btn.onclick =() =>{
+        currentPage = p;
+        updateUI();
+        if(currentPage == p){
+          btn.style.backgroundColor = "#007bff"
+          btn.style.color = "#ffffff"
+        }
+      }
+      pages_buttons.appendChild(btn);
+
     }
+  })
 
-    pages_buttons.append(btn);
+  // let finalTotalPages = (totalPages=== 0)? 1: totalPages;
+
+  // previous_btn.onclick = () =>{
+  //   if(currentPage > 1){
+  //     currentPage --;
+  //     updateUI();
+  //   }
+  // }
+  // next_btn.onclick = () =>{
+  //   if(currentPage < finalTotalPages){
+  //     currentPage ++;
+  //     updateUI();
+  //   }
+  // }
+
+  // pages_buttons.innerHTML = ``;
+  // for (let i = 1; i <= totalPages; i++) {
+  //   let btn = document.createElement("button");
+  //   btn.innerText = i;
+
+  //   btn.onclick = () =>{
+  //     currentPage = i;
+  //     updateUI();
+  //   }
+  //   btn.id = "page-btn-" + i;
+
+  //   if(currentPage == i){
+  //     btn.style.backgroundColor = "#007bff";
+  //     btn.style.color = "white";
+  //   }
+
+  //   pages_buttons.append(btn);
     
-  }
+  // }
 }
+
+
   
 
 updateUI();
