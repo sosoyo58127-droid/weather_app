@@ -100,157 +100,136 @@ function updateUI(){
   
 }
 
+
+
+
+
 // function renderButton(){
-//   let totalPages = Math.ceil(search_history.length/ totalItems);
-// const pages_buttons = document.querySelector("#pages_buttons");
+//   let totalPages = Math.ceil(search_history.length/totalItems);
+//   const pages_buttons = document.querySelector("#pages_buttons");
+
+//   // next_btnနဲ့previous_btn fun
+//   previous_btn.disabled = (currentPage === 1);
+//   next_btn.disabled = (currentPage === totalPages);
+
 
 
 //   pages_buttons.innerHTML = "";
+
 //   let pages = [];
-//   let range = 1;
+//   const range = 1;
 
 //   for(let i=1;i<= totalPages;i++){
-//     if(i ==1 || i == totalPages|| (i >= currentPage - range && i <= currentPage+range)){
+//      if(i === 1 || i === totalPages || i >= currentPage - range && i<= currentPage + range  ){
 //       pages.push(i);
-//     }
+//      }
 //   }
 
 //   let finalPages = [];
-//   let prev = 0;
+// let prev = 0;
 
-
-//   for(let p of pages){
-//     if(prev){
-//       if(p-prev == 2){
-//         finalPages.push(p-1);
-//       }else if(p-prev > 2){
-//         finalPages.push("...");
-//       }
+// for(let p of pages){
+//   if(prev){
+//     if(p- prev == 2){
+//       finalPages.push(p-1);
+//     }else if(p - prev > 2){
+//       finalPages.push("...");
 //     }
-//     finalPages.push(p);
-//     prev = p;
 //   }
-
-//   finalPages.forEach(p=>{
-//     if(p === "..."){
-//       let dots = document.createElement("span");
-//       dots.innerText = "...";
-//       dots.style.padding = "0 10px";
-//       pages_buttons.appendChild(dots);
-//     }else{
-//       let btn = document.createElement("button");
-//       btn.innerText = p;
-//       btn.onclick =() =>{
-//         currentPage = p;
-//         updateUI();
-//         if(currentPage == p){
-//           btn.style.backgroundColor = "#007bff"
-//           btn.style.color = "#ffffff"
-//         }
-//       }
-//       pages_buttons.appendChild(btn);
-
-//     }
-//   })
-
-//   // let finalTotalPages = (totalPages=== 0)? 1: totalPages;
-
-//   // previous_btn.onclick = () =>{
-//   //   if(currentPage > 1){
-//   //     currentPage --;
-//   //     updateUI();
-//   //   }
-//   // }
-//   // next_btn.onclick = () =>{
-//   //   if(currentPage < finalTotalPages){
-//   //     currentPage ++;
-//   //     updateUI();
-//   //   }
-//   // }
-
-//   // pages_buttons.innerHTML = ``;
-//   // for (let i = 1; i <= totalPages; i++) {
-//   //   let btn = document.createElement("button");
-//   //   btn.innerText = i;
-
-//   //   btn.onclick = () =>{
-//   //     currentPage = i;
-//   //     updateUI();
-//   //   }
-//   //   btn.id = "page-btn-" + i;
-
-//   //   if(currentPage == i){
-//   //     btn.style.backgroundColor = "#007bff";
-//   //     btn.style.color = "white";
-//   //   }
-
-//   //   pages_buttons.append(btn);
-    
-//   // }
+//   finalPages.push(p);
+//   prev = p;
 // }
 
+// finalPages.forEach(p=>{
 
+//   if(p === "..."){
+//     let dots = document.createElement("span");
+//     dots.innerText = "...";
+//     pages_buttons.appendChild(dots);
+//   }else{
+//     let button = document.createElement("button");
+//     button.innerText = p;
+//     button.onclick = () =>{
+//       currentPage = p;
+//       updateUI();
+//     };
+//     if(currentPage == p){
+//       button.style.backgroundColor = "#0095ff";
+//       button.style.color = "#ffffff";
+//     }
+//     pages_buttons.appendChild(button);
+//   }
+// })
 
-function renderButton(){
-  let totalPages = Math.ceil(search_history.length/totalItems);
-  const pages_buttons = document.querySelector("#pages_buttons");
+// }
 
-  // next_btnနဲ့previous_btn fun
-  previous_btn.disabled = (currentPage === 1);
-  next_btn.disabled = (currentPage === totalPages);
-
-
-
-  pages_buttons.innerHTML = "";
-
-  let pages = [];
+function getPaginationRange(current, totalPages){
+  let pages =[];
   const range = 1;
 
-  for(let i=1;i<= totalPages;i++){
-     if(i === 1 || i === totalPages || i >= currentPage - range && i<= currentPage + range  ){
+  for(let i =1; i <= totalPages;i++){
+    if(i == 1|| i == totalPages|| (i<= current+1 && i >= current -1)){
       pages.push(i);
-     }
+    }
   }
 
   let finalPages = [];
-let prev = 0;
+  let prev = 0;
 
-for(let p of pages){
-  if(prev){
-    if(p- prev == 2){
-      finalPages.push(p-1);
-    }else if(p - prev > 2){
-      finalPages.push("...");
+  for(let page of pages){
+    if(prev){
+      if(page- prev ===2 ){
+        finalPages.push(page-1);
+      }else if(page- prev > 2){
+        finalPages.push("...");
+      }
     }
+    finalPages.push(page);
+    prev = page;
   }
-  finalPages.push(p);
-  prev = p;
+
+  finalPages.forEach((p)=>{
+    console.log(p);
+  })
+
+  return finalPages;
 }
 
-finalPages.forEach(p=>{
+function createPageElement(content,isActive,onClick){
 
-  if(p === "..."){
+  if(content === "..."){
     let dots = document.createElement("span");
     dots.innerText = "...";
-    pages_buttons.appendChild(dots);
-  }else{
-    let button = document.createElement("button");
-    button.innerText = p;
-    button.onclick = () =>{
-      currentPage = p;
-      updateUI();
-    };
-    if(currentPage == p){
-      button.style.backgroundColor = "#0095ff";
-      button.style.color = "#ffffff";
-    }
-    pages_buttons.appendChild(button);
+    return dots;
   }
-})
+  let button = document.createElement("button");
+  button.innerText = content;
+  button.onclick = onClick;
+  if(isActive){
+    button.style.backgroundColor = "#009dff";
+    button.style.color = "#ffffff";
+  }
+  return button;
 
 }
 
+function renderButton(){
+  let totalPages = Math.ceil(search_history.length / totalItems);
+const pages_buttons = document.querySelector("#pages_buttons");
 
+  pages_buttons.innerHTML  = "";
+  let pages = getPaginationRange(currentPage,totalPages);
+
+  next_btn.disabled = (currentPage === totalPages);
+  previous_btn.disabled = (currentPage === 1);
+
+  pages.forEach((page)=>{
+   const element =  createPageElement(page,page == currentPage,()=>{currentPage = page;updateUI();})
+    pages_buttons.appendChild(element);
+  })
+
+
+}
 
   
 
